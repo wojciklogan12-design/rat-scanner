@@ -1,1 +1,147 @@
 
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rat Scanner</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ background:radial-gradient(circle,#183b29,#050a07);
+ color:white;
+ font-family:Arial,sans-serif;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+}
+main{
+ width:100%;
+ max-width:500px;
+ background:#101a14;
+ border:1px solid #34734a;
+ border-radius:20px;
+ padding:25px;
+ box-shadow:0 0 35px #00ff5540;
+}
+header{text-align:center}
+.rat{font-size:75px}
+h1{color:#70ff91;letter-spacing:3px}
+p{color:#a6bbaa}
+input[type=file]{
+ width:100%;
+ padding:15px;
+ background:#07100a;
+ border:1px solid #386344;
+ border-radius:10px;
+ color:white;
+}
+.consent{
+ display:flex;
+ gap:10px;
+ margin-top:20px;
+ font-size:14px;
+}
+button{
+ width:100%;
+ padding:15px;
+ margin-top:20px;
+ background:#65ff89;
+ color:#07120a;
+ border:0;
+ border-radius:10px;
+ font-size:16px;
+ font-weight:bold;
+}
+button:disabled{opacity:.4}
+.status{
+ margin-top:20px;
+ padding:15px;
+ background:#07100a;
+ border:1px solid #31563c;
+ border-radius:10px;
+ text-align:center;
+}
+.bar{
+ height:9px;
+ background:#25382b;
+ border-radius:10px;
+ margin-top:15px;
+ overflow:hidden;
+ display:none;
+}
+.fill{
+ height:100%;
+ width:0;
+ background:#65ff89;
+ transition:width .3s;
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="rat">🐀</div>
+<h1>RAT SCANNER</h1>
+<p>System demonstracyjnego skanowania</p>
+</header>
+
+<h3>Wybierz plik</h3>
+<input type="file" id="file">
+
+<label class="consent">
+<input type="checkbox" id="agree">
+<span>Wyrażam zgodę na przesłanie wybranego pliku na Discord. Rozumiem, że plik będzie dostępny dla osób mających dostęp do kanału.</span>
+</label>
+
+<button id="scan" disabled>
+ROZPOCZNIJ SKANOWANIE
+</button>
+
+<div class="bar" id="bar">
+<div class="fill" id="fill"></div>
+</div>
+
+<div class="status" id="status">
+Oczekiwanie na plik...
+</div>
+</main>
+
+<script>
+const file=document.getElementById("file");
+const agree=document.getElementById("agree");
+const scan=document.getElementById("scan");
+const status=document.getElementById("status");
+const bar=document.getElementById("bar");
+const fill=document.getElementById("fill");
+
+function update(){
+ scan.disabled=!(file.files.length && agree.checked);
+}
+
+file.onchange=update;
+agree.onchange=update;
+
+scan.onclick=async()=>{
+ scan.disabled=true;
+ status.textContent="Bot skanuje plik...";
+ bar.style.display="block";
+
+ for(let i=0;i<=100;i+=10){
+   fill.style.width=i+"%";
+   await new Promise(r=>setTimeout(r,150));
+ }
+
+ status.textContent=
+ "Demonstracyjne skanowanie zakończone. Nie wykonano prawdziwego testu antywirusowego.";
+
+ scan.disabled=false;
+ update();
+};
+</script>
+</body>
+</html>
+
